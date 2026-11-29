@@ -18,6 +18,14 @@ Try it with the MCP Inspector (a browser UI for MCP servers):
 npx @modelcontextprotocol/inspector   # connect to http://127.0.0.1:8000/mcp, transport "Streamable HTTP"
 ```
 
+## Debug in VS Code
+
+1. Open this folder in VS Code (needs the **Python Debugger** extension) and run `uv sync` once.
+2. Run and Debug (F5), then pick **MCP server**. It listens on http://127.0.0.1:8100/mcp.
+3. Set a breakpoint inside `get_current_time` in `server.py`.
+4. In a terminal: `npx @modelcontextprotocol/inspector`. In the page it opens, choose transport **Streamable HTTP**, URL `http://127.0.0.1:8100/mcp`, then **Connect**.
+5. **Tools** > **List Tools** > `get_current_time` > enter a timezone > **Run Tool**. VS Code stops at your breakpoint.
+
 ## Docker
 
 ```bash

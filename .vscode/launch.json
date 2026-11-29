@@ -1,0 +1,18 @@
+{
+  // Needs the "Python Debugger" VS Code extension. Run and Debug (F5) > "MCP server".
+  // Then call tools from the MCP Inspector (see README) and breakpoints in server.py hit.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MCP server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "server.py",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": { "PORT": "8100" },
+      // Set to false to step into the MCP SDK itself.
+      "justMyCode": true
+    }
+  ]
+}
